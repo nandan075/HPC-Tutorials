@@ -2,7 +2,12 @@ Flat profile:
 
 Each sample counts as 0.01 seconds.
   %   cumulative   self              self     total           
- time   seconds   seconds    calls  Ts/call  Ts/call  name    
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 80.43      0.37     0.37        1   370.00   449.91  bubbleSort
+ 17.39      0.45     0.08 82633252     0.00     0.00  swap
+  2.17      0.46     0.01                             _init
+  0.00      0.46     0.00    18149     0.00     0.00  partition
+  0.00      0.46     0.00        1     0.00     0.09  quickSort
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -40,9 +45,35 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 4 byte(s) no time propagated
+granularity: each sample hit covers 4 byte(s) for 2.17% of 0.46 seconds
 
 index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     97.8    0.00    0.45                 main [1]
+                0.37    0.08       1/1           bubbleSort [2]
+                0.00    0.00       1/1           quickSort [6]
+-----------------------------------------------
+                0.37    0.08       1/1           main [1]
+[2]     97.8    0.37    0.08       1         bubbleSort [2]
+                0.08    0.00 82539084/82633252     swap [3]
+-----------------------------------------------
+                0.00    0.00   94168/82633252     partition [5]
+                0.08    0.00 82539084/82633252     bubbleSort [2]
+[3]     17.4    0.08    0.00 82633252         swap [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[4]      2.2    0.01    0.00                 _init [4]
+-----------------------------------------------
+                0.00    0.00   18149/18149       quickSort [6]
+[5]      0.0    0.00    0.00   18149         partition [5]
+                0.00    0.00   94168/82633252     swap [3]
+-----------------------------------------------
+                               36298             quickSort [6]
+                0.00    0.00       1/1           main [1]
+[6]      0.0    0.00    0.00       1+36298   quickSort [6]
+                0.00    0.00   18149/18149       partition [5]
+                               36298             quickSort [6]
+-----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
  the total amount of time spent in each function and its children.
@@ -134,3 +165,5 @@ notice and this notice are preserved.
 
 Index by function name
 
+   [4] _init                   [5] partition               [3] swap
+   [2] bubbleSort              [6] quickSort

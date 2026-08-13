@@ -1,0 +1,12 @@
+# BookSim compiled binaries & build artifacts
+*.o
+*.d
+booksim
+lex.yy.c
+y.tab.c
+y.tab.h
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store
