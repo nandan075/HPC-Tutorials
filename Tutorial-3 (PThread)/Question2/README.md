@@ -42,8 +42,8 @@ In this implementation, image rows are partitioned across $p$ worker threads (ro
 ### In WSL / Linux:
 ```bash
 # 1. Compile
-gcc Parallel.c -O2 -lpthread -lm -o Parallel
-gcc Sequential.c -O2 -lm -o Sequential
+gcc Q2_Parallel.c -O2 -lpthread -lm -o Parallel
+gcc Q2_Sequential.c -O2 -lm -o Sequential
 
 # 2. Run
 ./Parallel 4096 4

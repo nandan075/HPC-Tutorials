@@ -32,7 +32,7 @@ This fulfills all four Coffman conditions, resulting in an unrecoverable system 
 
 ---
 
-## 2. Deadlock Solution (`solution.c`)
+## 2. Deadlock Solution (`Q3_solution.c`)
 
 ### Strategy: Asymmetric Acquisition (Breaking Circular Wait)
 To eliminate the circular wait dependency cycle, we enforce an asymmetric acquisition rule for the last philosopher:
@@ -66,6 +66,6 @@ gcc deadlock.c -lpthread -o deadlock
 ./deadlock
 
 # 2. Compile and Run Solved Implementation
-gcc solution.c -lpthread -o solution
+gcc Q3_solution.c -lpthread -o solution
 ./solution
 ```

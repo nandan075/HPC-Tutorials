@@ -18,8 +18,8 @@ Tutorial-3 (PThread)/
 │   └── README.md                   # Detailed analysis & theoretical discussion
 │
 ├── Question2/                      # Parallel Image Edge Detection (Sobel Filter)
-│   ├── Parallel.c                  # Multithreaded domain-decomposed 3x3 convolution
-│   ├── Sequential.c                # Serial Sobel filter implementation
+│   ├── Q2_Parallel.c               # Multithreaded domain-decomposed 3x3 convolution
+│   ├── Q2_Sequential.c             # Serial Sobel filter implementation
 │   ├── benchmark_results.csv       # Benchmarking output on 4096x4096 images
 │   ├── generate_plots.py           # Automated benchmarking & plot generator
 │   ├── show_plots.py               # Graphical preview tool
@@ -28,7 +28,7 @@ Tutorial-3 (PThread)/
 │
 └── Question3/                      # The Dining Philosophers Problem & Deadlock Resolution
     ├── deadlock.c                  # Problem simulation demonstrating circular wait deadlock
-    ├── solution.c                  # Deadlock-free solution using asymmetric chopstick ordering
+    ├── Q3_solution.c               # Deadlock-free solution using asymmetric chopstick ordering
     └── README.md                   # Theoretical breakdown of Coffman conditions & solution
 ```
 
