@@ -39,8 +39,8 @@ In this implementation, POSIX Threads (Pthreads) are used to parallelize the poi
 ### In WSL / Linux:
 ```bash
 # 1. Compile
-gcc Parallel.c -O2 -lpthread -lm -o Parallel
-gcc Sequential.c -O2 -lm -o Sequential
+gcc Q1_Parallel.c -O2 -lpthread -lm -o Parallel
+gcc Q1_Sequential.c -O2 -lm -o Sequential
 
 # 2. Run
 ./Parallel <number_of_points> <number_of_threads>

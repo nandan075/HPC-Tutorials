@@ -19,8 +19,8 @@ def to_wsl_path(win_path):
 
 WSL_BASE_DIR = to_wsl_path(BASE_DIR)
 
-# 1. Compile Parallel.c in WSL
-compile_cmd = ["wsl", "bash", "-c", f"cd \"{WSL_BASE_DIR}\" && gcc Parallel.c -O2 -lpthread -lm -o Parallel"]
+# 1. Compile Q1_Parallel.c in WSL
+compile_cmd = ["wsl", "bash", "-c", f"cd \"{WSL_BASE_DIR}\" && gcc Q1_Parallel.c -O2 -lpthread -lm -o Parallel"]
 print("Compiling Parallel.c in WSL...")
 res = subprocess.run(compile_cmd, capture_output=True, text=True)
 if res.returncode != 0:

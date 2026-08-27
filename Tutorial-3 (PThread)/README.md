@@ -9,8 +9,8 @@ This directory contains solutions, implementations, benchmark scripts, and visua
 ```
 Tutorial-3 (PThread)/
 ├── Question1/                      # Monte Carlo Pi Estimation
-│   ├── Parallel.c                  # Multithreaded Monte Carlo simulation using Pthreads
-│   ├── Sequential.c                # Serial Monte Carlo baseline
+│   ├── Q1_Parallel.c               # Multithreaded Monte Carlo simulation using Pthreads
+│   ├── Q1_Sequential.c             # Serial Monte Carlo baseline
 │   ├── benchmark_results.csv       # Benchmark metrics (Points, Threads, Time, Speedup, Efficiency)
 │   ├── generate_plots.py           # Automated benchmarking & matplotlib plot generator
 │   ├── show_plots.py               # Graphical preview tool
@@ -27,10 +27,9 @@ Tutorial-3 (PThread)/
 │   └── README.md                   # Questions, answers & scaling analysis
 │
 └── Question3/                      # The Dining Philosophers Problem & Deadlock Resolution
-    ├── 1_deadlock_simulation.c     # Simulation illustrating circular wait deadlock
-    ├── 2_solution_resource_hierarchy.c # Deadlock resolution via resource hierarchy / total ordering
-    ├── 3_solution_semaphore_limit.c    # Deadlock resolution via counting semaphore (Pigeonhole principle)
-    └── README.md                   # Theoretical breakdown of Coffman conditions & solutions
+    ├── deadlock.c                  # Problem simulation demonstrating circular wait deadlock
+    ├── solution.c                  # Deadlock-free solution using asymmetric chopstick ordering
+    └── README.md                   # Theoretical breakdown of Coffman conditions & solution
 ```
 
 ---
@@ -49,7 +48,5 @@ Tutorial-3 (PThread)/
 
 ### Question 3: Dining Philosophers Synchronization
 - **Concept**: Classical concurrency problem modeling synchronization and resource contention among 5 competing processes.
-- **Deadlock Condition**: Naive acquisition causes circular wait, meeting all 4 Coffman conditions.
-- **Implemented Fixes**:
-  1. **Resource Hierarchy**: Asymmetric lock acquisition ordering ($\min \to \max$).
-  2. **Concurrency Limiter**: Counting semaphore restricting room capacity to $N-1 = 4$ philosophers.
+- **Deadlock Condition**: Symmetrical left-then-right acquisition causes circular wait, meeting all 4 Coffman conditions.
+- **Implemented Fix**: Asymmetric resource acquisition (last philosopher acquires right then left) breaking the circular wait condition.

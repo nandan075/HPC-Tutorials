@@ -6,6 +6,16 @@ lex.yy.c
 y.tab.c
 y.tab.h
 
+# C compiled binaries
+*.out
+*.exe
+Parallel
+Sequential
+deadlock
+solution
+solution_hierarchy
+solution_semaphore
+
 # Python & OS
 __pycache__/
 *.pyc

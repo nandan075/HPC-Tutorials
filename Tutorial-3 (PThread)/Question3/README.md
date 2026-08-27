@@ -1,54 +1,71 @@
-# Question 3: Dining Philosophers Problem
+# Question 3: Dining Philosophers Problem & Deadlock Resolution
 
 ## Problem Description
-The **Dining Philosophers Problem** (introduced by Edsger Dijkstra) is a classic synchronization challenge:
-* **5 philosophers** sit around a circular table with **5 chopsticks** (shared resources).
-* Each philosopher alternates between **Thinking** and **Eating**.
-* To eat, a philosopher requires **both** the left chopstick and the right chopstick.
-* Chopsticks are shared with neighboring philosophers:
-  $$\text{Left Chopstick} = i, \quad \text{Right Chopstick} = (i + 1) \bmod 5$$
+The Dining Philosophers problem models resource sharing and synchronization:
+* **5 philosophers** sit around a circular table.
+* There are **5 chopsticks** (`chopsticks[0]` to `chopsticks[4]`).
+* Each philosopher requires both the left chopstick and the right chopstick to eat:
+  $$\text{Left Chopstick} = \text{id}, \quad \text{Right Chopstick} = (\text{id} + 1) \bmod 5$$
 
 ---
 
-## 1. Deadlock Simulation (`1_deadlock_simulation.c`)
-* **Behavior**: Each philosopher picks up the left chopstick first, then the right chopstick.
-* **Why Deadlock Occurs**: If all 5 philosophers become hungry simultaneously and each picks up their left chopstick:
-  * Every philosopher holds 1 chopstick and waits for their neighbor's chopstick.
-  * Satisfies all 4 Coffman conditions: Mutual Exclusion, Hold and Wait, No Preemption, and **Circular Wait**.
-  * The system enters an unrecoverable **Deadlock** (infinite hang).
+## 1. Deadlock Behavior (`deadlock.c`)
+
+In the initial implementation:
+```c
+// Pick left chopstick
+pthread_mutex_lock(&chopsticks[id]);
+printf("Philosopher %d picked up left chopstick\n", id);
+
+// Pick right chopstick
+pthread_mutex_lock(&chopsticks[(id+1)%N]);
+printf("Philosopher %d picked up right chopstick\n", id);
+```
+
+### Why Deadlock Happens:
+If all 5 philosophers become hungry at the same time and each acquires their left chopstick:
+1. **Hold and Wait**: Every philosopher holds 1 chopstick while waiting indefinitely for the adjacent chopstick.
+2. **Circular Wait**: Philosopher 0 waits for 1, 1 waits for 2, ..., 4 waits for 0.
+3. **Mutual Exclusion & No Preemption**: Chopsticks cannot be shared or forcibly seized.
+
+This fulfills all four Coffman conditions, resulting in an unrecoverable system hang (**Deadlock**).
 
 ---
 
-## 2. Solution 1: Resource Hierarchy / Asymmetric Ordering (`2_solution_resource_hierarchy.c`)
-* **Strategy**: Impose a global total order on chopsticks ($0 < 1 < 2 < 3 < 4$).
-* Each philosopher always requests the **lower-numbered chopstick first**, followed by the higher-numbered chopstick:
-  $$\text{First} = \min(\text{left}, \text{right}), \quad \text{Second} = \max(\text{left}, \text{right})$$
-* **Result**:
-  * Philosophers 0, 1, 2, 3 pick left first ($i < i+1$).
-  * Philosopher 4 picks right first ($\min(4, 0) = 0$).
-  * This breaks the **Circular Wait** condition, guaranteeing that at least one philosopher can acquire both chopsticks and eat.
+## 2. Deadlock Solution (`solution.c`)
+
+### Strategy: Asymmetric Acquisition (Breaking Circular Wait)
+To eliminate the circular wait dependency cycle, we enforce an asymmetric acquisition rule for the last philosopher:
+* Philosophers $0, 1, 2, 3$ pick up their **left chopstick first**, then right.
+* Philosopher $4$ (the last philosopher, $\text{id} = N-1$) picks up the **right chopstick first**, then left.
+
+```c
+if (id == N - 1) {
+    // Last philosopher picks right chopstick first
+    pthread_mutex_lock(&chopsticks[right]);
+    pthread_mutex_lock(&chopsticks[left]);
+} else {
+    // Other philosophers pick left chopstick first
+    pthread_mutex_lock(&chopsticks[left]);
+    pthread_mutex_lock(&chopsticks[right]);
+}
+```
+
+### Outcome:
+* Circular wait is mathematically impossible.
+* At any given moment, at least one philosopher is guaranteed to acquire both chopsticks, eat, and release them for their neighbors.
+* Deadlock is completely prevented.
 
 ---
 
-## 3. Solution 2: Concurrency Limiting via Semaphore (`3_solution_semaphore_limit.c`)
-* **Strategy**: Limit the maximum number of philosophers allowed to sit/dine concurrently to **4** using a counting semaphore initialized to $4$ (`sem_init(&dining_room_capacity, 0, 4)`).
-* **Proof (Pigeonhole Principle)**: With 5 chopsticks and at most 4 philosophers attempting to eat simultaneously, at least one philosopher is mathematically guaranteed to obtain both chopsticks.
-* **Result**: Complete elimination of deadlock and starvation.
-
----
-
-## How to Compile & Run (in WSL / Linux)
+## How to Compile & Run (WSL / Linux)
 
 ```bash
-# 1. Deadlock Simulation (Demonstrates system hang)
-gcc 1_deadlock_simulation.c -lpthread -o 1_deadlock_simulation
-./1_deadlock_simulation
+# 1. Compile Deadlock Simulation
+gcc deadlock.c -lpthread -o deadlock
+./deadlock
 
-# 2. Solution 1 (Resource Hierarchy)
-gcc 2_solution_resource_hierarchy.c -lpthread -o 2_solution_resource_hierarchy
-./2_solution_resource_hierarchy
-
-# 3. Solution 2 (Counting Semaphore)
-gcc 3_solution_semaphore_limit.c -lpthread -o 3_solution_semaphore_limit
-./3_solution_semaphore_limit
+# 2. Compile and Run Solved Implementation
+gcc solution.c -lpthread -o solution
+./solution
 ```
