@@ -15,6 +15,19 @@ deadlock
 solution
 solution_hierarchy
 solution_semaphore
+Graded_Tutorial/matrix
+Tutorial-4/Q1_1
+Tutorial-4/Q1_2
+Tutorial-4/Q2
+Tutorial-4/Q3
+Tutorial-4/Q4
+Tutorial-4/Q6
+Tutorial-5/hello_mpi
+Tutorial-5/Problem_01
+Tutorial-5/Problem_02
+Tutorial-5/Problem_03
+Tutorial-5/Problem_04
+Tutorial-5/Problem_05
 
 # Python & OS
 __pycache__/
